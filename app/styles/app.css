@@ -643,3 +643,169 @@ button.reset:hover:not(:has(> *)) {
   gap: 0.75rem;
   flex-wrap: wrap;
 }
+
+/*
+* --------------------------------------------------
+* High-Quality GPU-Accelerated Animations & Polish
+* --------------------------------------------------
+*/
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Smooth page entrance on every route */
+main {
+  animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Glassmorphism sticky header */
+.header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.header a,
+.header button {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.header a:hover,
+.header button:hover {
+  opacity: 0.75;
+}
+
+/* Smooth Aside / Cart Drawer with backdrop blur */
+.overlay {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+aside {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Elevated Product Cards & Image Zoom */
+.product-item,
+.recommended-product {
+  display: block;
+  border-radius: 12px;
+  padding: 0.5rem;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.28s ease;
+  animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.product-item:hover,
+.recommended-product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  background-color: #fafafa;
+  text-decoration: none;
+}
+
+.product-item img,
+.recommended-product img {
+  border-radius: 8px;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-item:hover img,
+.recommended-product:hover img {
+  transform: scale(1.03);
+}
+
+/* Staggered card reveal */
+.products-grid > *:nth-child(1),
+.recommended-products-grid > *:nth-child(1) { animation-delay: 0.04s; }
+.products-grid > *:nth-child(2),
+.recommended-products-grid > *:nth-child(2) { animation-delay: 0.08s; }
+.products-grid > *:nth-child(3),
+.recommended-products-grid > *:nth-child(3) { animation-delay: 0.12s; }
+.products-grid > *:nth-child(4),
+.recommended-products-grid > *:nth-child(4) { animation-delay: 0.16s; }
+.products-grid > *:nth-child(5),
+.recommended-products-grid > *:nth-child(5) { animation-delay: 0.2s; }
+.products-grid > *:nth-child(6),
+.recommended-products-grid > *:nth-child(6) { animation-delay: 0.24s; }
+
+/* Featured Collection Banner */
+.featured-collection {
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.featured-collection:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+}
+
+.featured-collection-image img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.featured-collection:hover .featured-collection-image img {
+  transform: scale(1.02);
+}
+
+/* Product Detail Page (PDP) Image & Buttons */
+.product-image img {
+  border-radius: 12px;
+  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+button,
+.button {
+  transition: transform 0.15s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+button:active,
+.button:active {
+  transform: scale(0.97);
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
