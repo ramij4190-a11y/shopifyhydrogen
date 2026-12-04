@@ -200,8 +200,6 @@ export default function Product() {
           </div>
         </div>
       </section>
-        <br />
-      </div>
       <Analytics.ProductView
         data={{
           products: [
