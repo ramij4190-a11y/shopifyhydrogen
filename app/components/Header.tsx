@@ -91,6 +91,33 @@ export function HeaderMenu({
           </NavLink>
         );
       })}
+      <NavLink
+        className="header-menu-item"
+        onClick={close}
+        prefetch="intent"
+        style={activeLinkStyle}
+        to="/collections/all"
+      >
+        Paintings
+      </NavLink>
+      <NavLink
+        className="header-menu-item"
+        onClick={close}
+        prefetch="intent"
+        style={activeLinkStyle}
+        to="/about"
+      >
+        About
+      </NavLink>
+      <NavLink
+        className="header-menu-item"
+        onClick={close}
+        prefetch="intent"
+        style={activeLinkStyle}
+        to="/commissions"
+      >
+        Commissions
+      </NavLink>
     </nav>
   );
 }

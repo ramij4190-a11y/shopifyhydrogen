@@ -17,14 +17,77 @@ export function Footer({
     <Suspense>
       <Await resolve={footerPromise}>
         {(footer) => (
-          <footer className="footer">
-            {footer?.menu && header.shop.primaryDomain?.url && (
-              <FooterMenu
-                menu={footer.menu}
-                primaryDomainUrl={header.shop.primaryDomain.url}
-                publicStoreDomain={publicStoreDomain}
-              />
-            )}
+          <footer className="gallery-footer">
+            <div className="gallery-footer-inner">
+              <div>
+                <h4 style={{fontSize: '1.35rem', marginBottom: '0.75rem'}}>
+                  {header.shop.name}
+                </h4>
+                <p style={{color: '#b5aea6', lineHeight: 1.7, fontSize: '0.92rem'}}>
+                  An independent fine-art gallery dedicated to original oil and
+                  acrylic paintings, museum-grade framing, and bespoke collector
+                  commissions.
+                </p>
+              </div>
+
+              <div>
+                <h4>Gallery</h4>
+                <NavLink to="/collections/all" prefetch="intent">
+                  All Paintings
+                </NavLink>
+                <NavLink to="/about" prefetch="intent">
+                  About the Studio
+                </NavLink>
+                <NavLink to="/commissions" prefetch="intent">
+                  Custom Commissions
+                </NavLink>
+                <NavLink to="/search" prefetch="intent">
+                  Search Archive
+                </NavLink>
+              </div>
+
+              <div>
+                <h4>Collector Care</h4>
+                {footer?.menu && header.shop.primaryDomain?.url ? (
+                  <FooterMenu
+                    menu={footer.menu}
+                    primaryDomainUrl={header.shop.primaryDomain.url}
+                    publicStoreDomain={publicStoreDomain}
+                  />
+                ) : (
+                  <>
+                    <NavLink to="/policies/shipping-policy" prefetch="intent">
+                      Art-Crate Shipping
+                    </NavLink>
+                    <NavLink to="/policies/refund-policy" prefetch="intent">
+                      14-Day Home Trial
+                    </NavLink>
+                    <NavLink to="/policies/privacy-policy" prefetch="intent">
+                      Privacy Policy
+                    </NavLink>
+                  </>
+                )}
+              </div>
+
+              <div>
+                <h4>Studio &amp; Viewing</h4>
+                <p style={{color: '#b5aea6', lineHeight: 1.7, fontSize: '0.92rem'}}>
+                  Private Gallery Viewings
+                  <br />
+                  Tuesday – Sunday, 10:00 AM – 6:00 PM
+                  <br />
+                  Worldwide Insured Delivery
+                </p>
+              </div>
+            </div>
+
+            <div className="gallery-footer-bottom">
+              <span>
+                © {new Date().getFullYear()} {header.shop.name}. All rights
+                reserved.
+              </span>
+              <span>Original Fine Art • Signed &amp; Certified</span>
+            </div>
           </footer>
         )}
       </Await>

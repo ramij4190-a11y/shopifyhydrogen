@@ -61,13 +61,122 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 export default function Homepage() {
   const data = useLoaderData<typeof loader>();
   return (
-    <div className="home">
-      <h1 style={{ fontSize: '2rem', fontWeight: 'bold', margin: '1rem 0' }}>
-      Welcome to My Headless Store
-      </h1>
+    <div className="home" style={{maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem'}}>
+      {/* Section 1: Luxury Gallery Hero */}
+      <section className="gallery-hero-banner">
+        <span className="gallery-badge" style={{color: '#d4b483'}}>
+          Curated Fine Art Gallery
+        </span>
+        <h1>Original Paintings Crafted for Timeless Spaces</h1>
+        <p>
+          Explore hand-painted oil and acrylic works on Belgian linen,
+          individually signed and delivered worldwide in museum-grade crating.
+        </p>
+        <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap'}}>
+          <Link to="/collections/all" className="gallery-btn-primary">
+            Explore Collection
+          </Link>
+          <Link to="/commissions" className="gallery-btn-outline">
+            Request Commission
+          </Link>
+        </div>
+      </section>
+
       {data.isShopLinked ? null : <MockShopNotice />}
+
+      {/* Section 2: Featured Collection */}
       <FeaturedCollection collection={data.featuredCollection} />
+
+      {/* Section 3: Curated Paintings Grid */}
       <RecommendedProducts products={data.recommendedProducts} />
+
+      {/* Section 4: 3D Gallery Craftsmanship */}
+      <section className="gallery-section gallery-3d-stage">
+        <span className="gallery-badge">The Studio Standard</span>
+        <h2 style={{fontSize: '2rem', marginBottom: '1.75rem'}}>
+          Museum-Grade Craftsmanship
+        </h2>
+        <div className="gallery-section-grid">
+          <div className="gallery-card gallery-3d-card">
+            <h3 style={{fontSize: '1.2rem', marginBottom: '0.5rem'}}>
+              Heavyweight Belgian Linen
+            </h3>
+            <p style={{color: 'var(--gallery-muted)', lineHeight: 1.65}}>
+              Every canvas is hand-stretched over kiln-dried hardwood bars for
+              lasting tension and archival permanence.
+            </p>
+          </div>
+          <div className="gallery-card gallery-3d-card">
+            <h3 style={{fontSize: '1.2rem', marginBottom: '0.5rem'}}>
+              Lightfast Oil Pigments
+            </h3>
+            <p style={{color: 'var(--gallery-muted)', lineHeight: 1.65}}>
+              Richly textured impasto layers sealed with UV-protective varnish
+              so colors stay luminous for decades.
+            </p>
+          </div>
+          <div className="gallery-card gallery-3d-card">
+            <h3 style={{fontSize: '1.2rem', marginBottom: '0.5rem'}}>
+              Signed Provenance
+            </h3>
+            <p style={{color: 'var(--gallery-muted)', lineHeight: 1.65}}>
+              Accompanied by a hand-signed Certificate of Authenticity and
+              insured white-glove delivery.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Collector Voices */}
+      <section className="gallery-section gallery-3d-stage">
+        <span className="gallery-badge">Collector Notes</span>
+        <h2 style={{fontSize: '2rem', marginBottom: '1.75rem'}}>
+          Trusted by Interior Designers &amp; Collectors
+        </h2>
+        <div className="gallery-section-grid">
+          <div className="gallery-card gallery-3d-card">
+            <p style={{fontStyle: 'italic', lineHeight: 1.7, marginBottom: '1rem'}}>
+              &ldquo;The depth of texture in person is extraordinary. It
+              completely transformed our living room.&rdquo;
+            </p>
+            <strong>— Elena R., New York</strong>
+          </div>
+          <div className="gallery-card gallery-3d-card">
+            <p style={{fontStyle: 'italic', lineHeight: 1.7, marginBottom: '1rem'}}>
+              &ldquo;Seamless crating and delivery to London. The custom oak
+              floating frame is museum quality.&rdquo;
+            </p>
+            <strong>— Marcus T., London</strong>
+          </div>
+          <div className="gallery-card gallery-3d-card">
+            <p style={{fontStyle: 'italic', lineHeight: 1.7, marginBottom: '1rem'}}>
+              &ldquo;Our commissioned diptych arrived ahead of schedule and
+              matched our architectural palette perfectly.&rdquo;
+            </p>
+            <strong>— Studio K Architecture</strong>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: Commissions Callout */}
+      <section
+        className="gallery-hero-banner"
+        style={{marginTop: '4rem', padding: '3.5rem 2rem', textAlign: 'center'}}
+      >
+        <span className="gallery-badge" style={{color: '#d4b483'}}>
+          Bespoke Artworks
+        </span>
+        <h2 style={{fontSize: 'clamp(1.8rem, 3.5vw, 2.75rem)', color: '#faf8f5', marginBottom: '1rem'}}>
+          Looking for a Custom Size or Palette?
+        </h2>
+        <p style={{margin: '0 auto 2rem', maxWidth: '580px'}}>
+          Work directly with our studio to commission an original painting
+          tailored to your exact wall dimensions and interior mood.
+        </p>
+        <Link to="/commissions" className="gallery-btn-primary">
+          Start a Commission
+        </Link>
+      </section>
     </div>
   );
 }
