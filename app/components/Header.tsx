@@ -25,18 +25,35 @@ export function Header({
 }: HeaderProps) {
   const {shop, menu} = header;
   return (
-    <header className="header">
-      <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
-        <strong>{shop.name}</strong>
-      </NavLink>
-      <HeaderMenu
-        menu={menu}
-        viewport="desktop"
-        primaryDomainUrl={header.shop.primaryDomain.url}
-        publicStoreDomain={publicStoreDomain}
-      />
-      <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
-    </header>
+    <>
+      <div
+        style={{
+          background: 'linear-gradient(90deg, #141418, #272015, #141418)',
+          borderBottom: '1px solid rgba(229, 169, 60, 0.28)',
+          color: '#f7c96e',
+          textAlign: 'center',
+          fontSize: '0.76rem',
+          letterSpacing: '0.14em',
+          textTransform: 'uppercase',
+          padding: '0.45rem 1rem',
+          fontWeight: 600,
+        }}
+      >
+        Free Insured Shipping on All Paintings • 14-Day Home Trial • Museum-Grade Framing
+      </div>
+      <header className="header">
+        <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
+          <strong>{shop.name}</strong>
+        </NavLink>
+        <HeaderMenu
+          menu={menu}
+          viewport="desktop"
+          primaryDomainUrl={header.shop.primaryDomain.url}
+          publicStoreDomain={publicStoreDomain}
+        />
+        <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+      </header>
+    </>
   );
 }
 

@@ -39,6 +39,16 @@ export function ProductItem({
         </div>
       )}
       <h4 className="award-card-title">{product.title}</h4>
+      <p
+        style={{
+          fontSize: '0.75rem',
+          color: '#a1a1aa',
+          margin: '0 0 0.4rem',
+          letterSpacing: '0.04em',
+        }}
+      >
+        Rolled or Framed Canvas • Ready to Hang
+      </p>
       <div className="award-card-price">
         <Money data={product.priceRange.minVariantPrice} />
       </div>

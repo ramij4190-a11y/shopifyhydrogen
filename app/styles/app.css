@@ -301,29 +301,40 @@ button.reset:hover:not(:has(> *)) {
 * components/Cart
 * --------------------------------------------------
 */
+aside main {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--header-height));
+  margin: 0 !important;
+  padding: 0 20px;
+}
+
 .cart-main {
-  height: 100%;
-  max-height: calc(100vh - var(--cart-aside-summary-height));
+  flex: 1;
   overflow-y: auto;
   width: auto;
+  padding-right: 4px;
 }
 
 .cart-main.with-discount {
-  max-height: calc(100vh - var(--cart-aside-summary-height-with-discount));
+  flex: 1;
 }
 
 .cart-line {
-  padding: 0.75rem 0;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .cart-line-inner {
   display: flex;
+  gap: 0.85rem;
 }
 
 .cart-line img {
   height: 100%;
   display: block;
-  margin-right: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(229, 169, 60, 0.25);
 }
 
 .cart-summary-page {
@@ -331,16 +342,66 @@ button.reset:hover:not(:has(> *)) {
 }
 
 .cart-summary-aside {
-  background: white;
-  border-top: 1px solid var(--color-dark);
-  bottom: 0;
-  padding-top: 0.75rem;
-  position: absolute;
-  width: calc(var(--aside-width) - 40px);
+  background: #141418;
+  color: #fafaf9;
+  border-top: 1px solid rgba(229, 169, 60, 0.35);
+  margin: 0 -20px;
+  padding: 1rem 20px 1.25rem;
+  flex-shrink: 0;
+}
+
+.cart-summary-aside h4 {
+  color: #f7c96e;
+  margin-bottom: 0.5rem;
+}
+
+.cart-summary-aside input {
+  background: #09090b;
+  color: #fafaf9;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  margin-right: 0.5rem;
+}
+
+.cart-summary-aside button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fafaf9;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+}
+
+.cart-checkout-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e5a93c, #f7c96e);
+  color: #09090b !important;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 28px rgba(229, 169, 60, 0.28);
 }
 
 .cart-line-quantity {
   display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.cart-line-quantity button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fafaf9;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
 }
 
 /* Child line components (warranties, gift wrapping, etc.) */
@@ -1143,23 +1204,62 @@ aside button {
   margin-right: 0.5rem;
   animation: pulseGold 2s infinite;
 }
-:root {
-  --gallery-bg: #faf8f5;
-  --gallery-surface: #ffffff;
-  --gallery-ink: #1a1918;
-  --gallery-muted: #6b6661;
-  --gallery-accent: #9a7b4f;
-  --gallery-border: #e6e0d8;
-}
 
-body {
-  background-color: var(--gallery-bg);
+h1, h2, h3, h4, .gallery-serif {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  letter-spacing: -0.02em;
   color: var(--gallery-ink);
 }
 
-h1, h2, h3, .gallery-serif {
-  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
-  letter-spacing: -0.02em;
+/* Variant Pills & Add to Cart Gold CTA on PDP */
+.product-options-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.product-options-item {
+  padding: 0.55rem 1.1rem !important;
+  border-radius: 8px;
+  border: 1px solid var(--gallery-border) !important;
+  background: var(--gallery-surface) !important;
+  color: var(--gallery-ink) !important;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.product-options-item:hover {
+  border-color: var(--gallery-accent) !important;
+  transform: translateY(-1px);
+}
+
+.product-form button[type='submit'] {
+  width: 100%;
+  padding: 1rem 1.75rem;
+  margin-top: 0.75rem;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, var(--gallery-accent), var(--gallery-accent-bright));
+  color: #09090b;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(229, 169, 60, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-form button[type='submit']:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(229, 169, 60, 0.45);
+}
+
+.product-form button[type='submit']:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 /* Award-Winning Painting PDP */

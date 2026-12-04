@@ -113,6 +113,57 @@ export default function Homepage() {
       {/* Section 2: Featured Collection */}
       <FeaturedCollection collection={data.featuredCollection} />
 
+      {/* Inephos-Style: Shop by Space */}
+      <section className="gallery-section gallery-3d-stage" style={{marginTop: '3rem'}}>
+        <span className="gallery-badge">Curated by Interior</span>
+        <h2 style={{fontSize: '2rem', marginBottom: '1.75rem'}}>
+          Shop Wall Art by Space
+        </h2>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '1.25rem',
+          }}
+        >
+          {[
+            {
+              space: 'Living Room',
+              desc: 'Statement oversized canvases & modern abstract focal pieces.',
+            },
+            {
+              space: 'Bedroom',
+              desc: 'Calming coastal tones, botanicals & serene minimalist art.',
+            },
+            {
+              space: 'Office & Study',
+              desc: 'Focused typography, architectural forms & energizing palettes.',
+            },
+            {
+              space: 'Puja & Meditation',
+              desc: 'Sacred Vastu compositions, serene spiritual art & warm gold.',
+            },
+          ].map((item) => (
+            <Link
+              key={item.space}
+              to="/collections/all"
+              className="gallery-card gallery-3d-card"
+              style={{textDecoration: 'none', display: 'block'}}
+            >
+              <span className="gallery-badge" style={{marginBottom: '0.4rem'}}>
+                Space
+              </span>
+              <h3 style={{fontSize: '1.2rem', marginBottom: '0.45rem'}}>
+                {item.space}
+              </h3>
+              <p style={{color: 'var(--gallery-muted)', fontSize: '0.9rem', lineHeight: 1.55}}>
+                {item.desc}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Section 3: Curated Paintings Grid */}
       <RecommendedProducts products={data.recommendedProducts} />
 
@@ -243,15 +294,19 @@ function RecommendedProducts({
       className="recommended-products"
       aria-labelledby="recommended-products"
     >
-      <h2 id="recommended-products">Recommended Products</h2>
+      <h2 id="recommended-products" style={{fontSize: '2rem', marginBottom: '1.5rem'}}>
+        Curated Paintings
+      </h2>
       <Suspense fallback={<div>Loading...</div>}>
         <Await resolve={products}>
           {(response) => (
             <div className="recommended-products-grid">
               {response
-                ? response.products.nodes.map((product) => (
-                    <ProductItem key={product.id} product={product} />
-                  ))
+                ? response.products.nodes
+                    .filter((product) => Boolean(product.featuredImage))
+                    .map((product) => (
+                      <ProductItem key={product.id} product={product} />
+                    ))
                 : null}
             </div>
           )}
