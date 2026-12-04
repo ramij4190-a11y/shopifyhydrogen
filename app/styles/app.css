@@ -812,9 +812,337 @@ button:active,
 
 /*
 * --------------------------------------------------
-* Fine Art & Paintings Gallery Theme
+* AWWWARDS-LEVEL BOLD DARK & GOLD GALLERY SYSTEM
 * --------------------------------------------------
 */
+:root {
+  --gallery-bg: #09090b;
+  --gallery-surface: #141418;
+  --gallery-surface-2: #1c1c22;
+  --gallery-ink: #fafaf9;
+  --gallery-muted: #a1a1aa;
+  --gallery-accent: #e5a93c;
+  --gallery-accent-bright: #f7c96e;
+  --gallery-border: rgba(255, 255, 255, 0.1);
+  --gallery-gold-border: rgba(229, 169, 60, 0.35);
+}
+
+body {
+  background-color: var(--gallery-bg);
+  color: var(--gallery-ink);
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--gallery-ink);
+}
+
+/* Dark Glassmorphism Header */
+.header {
+  background: rgba(9, 9, 11, 0.82) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(229, 169, 60, 0.18) !important;
+  color: var(--gallery-ink);
+}
+
+.header a,
+.header button {
+  color: var(--gallery-ink);
+  position: relative;
+}
+
+.header-menu-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gallery-accent), var(--gallery-accent-bright));
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header-menu-item:hover::after {
+  width: 100%;
+}
+
+/* Dark Luxury Cart / Mobile Aside */
+aside {
+  background: #111115 !important;
+  color: var(--gallery-ink) !important;
+  border-left: 1px solid var(--gallery-gold-border) !important;
+}
+
+aside header {
+  border-bottom: 1px solid var(--gallery-border) !important;
+}
+
+aside a,
+aside button {
+  color: var(--gallery-ink);
+}
+
+/* Creative Ambient & Shimmer Keyframes */
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, -25px, 0) scale(1.08);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes pulseGold {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(229, 169, 60, 0);
+  }
+}
+
+/* Infinite Gallery Marquee */
+.gallery-marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--gallery-gold-border);
+  border-bottom: 1px solid var(--gallery-gold-border);
+  background: linear-gradient(90deg, #0d0d10, #171410, #0d0d10);
+  padding: 0.9rem 0;
+  margin: 0 0 3.5rem;
+}
+
+.gallery-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 3rem;
+  animation: marqueeScroll 26s linear infinite;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gallery-accent-bright);
+  font-weight: 600;
+}
+
+/* Bold Hero with Floating Ambient Orbs */
+.gallery-hero-banner {
+  position: relative;
+  padding: 5.5rem 2.5rem;
+  margin: 1.5rem auto 2.5rem;
+  max-width: 1280px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 15% 20%, rgba(229, 169, 60, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(180, 83, 9, 0.18), transparent 50%),
+    linear-gradient(145deg, #121216 0%, #09090b 100%);
+  border: 1px solid var(--gallery-gold-border);
+  color: var(--gallery-ink);
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+}
+
+.gallery-hero-orb {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 169, 60, 0.22), transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  animation: floatOrb 8s ease-in-out infinite;
+}
+
+.gallery-hero-banner h1 {
+  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+  line-height: 1.05;
+  background: linear-gradient(135deg, #ffffff 0%, #f7c96e 60%, #e5a93c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gallery-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--gallery-accent), var(--gallery-accent-bright));
+  color: #09090b !important;
+  font-weight: 700;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(229, 169, 60, 0.3);
+}
+
+.gallery-btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+}
+
+.gallery-btn-primary:hover::after {
+  animation: shimmerSweep 0.75s ease forwards;
+}
+
+/* World-Class 3D Product Card */
+.products-grid,
+.recommended-products-grid {
+  perspective: 1400px;
+  gap: 1.75rem !important;
+}
+
+.product-item,
+.recommended-product {
+  position: relative;
+  background: var(--gallery-surface) !important;
+  border: 1px solid var(--gallery-border);
+  border-radius: 16px !important;
+  padding: 1rem !important;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.product-item::before,
+.recommended-product::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(229, 169, 60, 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.product-item:hover,
+.recommended-product:hover {
+  transform: rotateX(3deg) rotateY(-4deg) translateY(-10px) !important;
+  border-color: var(--gallery-gold-border) !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(229, 169, 60, 0.18) !important;
+  background: var(--gallery-surface-2) !important;
+}
+
+.product-item:hover::before,
+.recommended-product:hover::before {
+  opacity: 1;
+}
+
+.award-card-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #09090b;
+  margin-bottom: 0.9rem;
+}
+
+.award-card-media img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.product-item:hover .award-card-media img,
+.recommended-product:hover .award-card-media img {
+  transform: scale(1.08) !important;
+}
+
+.award-card-cta {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  background: rgba(9, 9, 11, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--gallery-gold-border);
+  color: var(--gallery-accent-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-item:hover .award-card-cta,
+.recommended-product:hover .award-card-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.award-card-title {
+  font-family: Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--gallery-ink);
+  margin: 0 0 0.35rem;
+}
+
+.award-card-price {
+  font-size: 0.95rem;
+  color: var(--gallery-accent-bright);
+  font-weight: 600;
+}
+
+/* Dark Luxury Sections & Cards */
+.gallery-section {
+  background: var(--gallery-surface) !important;
+  border: 1px solid var(--gallery-border) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.gallery-card {
+  background: var(--gallery-surface-2) !important;
+  border: 1px solid var(--gallery-border) !important;
+}
+
+.gallery-card:hover {
+  border-color: var(--gallery-gold-border) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(229, 169, 60, 0.12) !important;
+}
+
+.gallery-frame-wrap {
+  background: linear-gradient(145deg, #1b1b20, #0e0e12) !important;
+  border: 1px solid var(--gallery-gold-border) !important;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.7), 0 0 40px rgba(229, 169, 60, 0.12) !important;
+}
+
+.gallery-specs {
+  background: var(--gallery-surface) !important;
+  border: 1px solid var(--gallery-border) !important;
+}
+
+.gallery-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gallery-accent-bright);
+  margin-right: 0.5rem;
+  animation: pulseGold 2s infinite;
+}
 :root {
   --gallery-bg: #faf8f5;
   --gallery-surface: #ffffff;

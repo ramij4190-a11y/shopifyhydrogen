@@ -27,18 +27,21 @@ export function ProductItem({
       to={variantUrl}
     >
       {image && (
-        <Image
-          alt={image.altText || product.title}
-          aspectRatio="1/1"
-          data={image}
-          loading={loading}
-          sizes="(min-width: 45em) 400px, 100vw"
-        />
+        <div className="award-card-media">
+          <Image
+            alt={image.altText || product.title}
+            aspectRatio="1/1"
+            data={image}
+            loading={loading}
+            sizes="(min-width: 45em) 400px, 100vw"
+          />
+          <span className="award-card-cta">View Artwork →</span>
+        </div>
       )}
-      <h4>{product.title}</h4>
-      <small>
+      <h4 className="award-card-title">{product.title}</h4>
+      <div className="award-card-price">
         <Money data={product.priceRange.minVariantPrice} />
-      </small>
+      </div>
     </Link>
   );
 }

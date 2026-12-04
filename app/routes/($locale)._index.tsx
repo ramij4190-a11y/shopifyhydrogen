@@ -64,7 +64,9 @@ export default function Homepage() {
     <div className="home" style={{maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem'}}>
       {/* Section 1: Luxury Gallery Hero */}
       <section className="gallery-hero-banner">
-        <span className="gallery-badge" style={{color: '#d4b483'}}>
+        <div className="gallery-hero-orb" style={{top: '-80px', right: '-60px'}} />
+        <span className="gallery-badge" style={{color: '#f7c96e'}}>
+          <span className="gallery-live-dot" />
           Curated Fine Art Gallery
         </span>
         <h1>Original Paintings Crafted for Timeless Spaces</h1>
@@ -81,6 +83,30 @@ export default function Homepage() {
           </Link>
         </div>
       </section>
+
+      <div className="gallery-marquee" aria-hidden="true">
+        <div className="gallery-marquee-track">
+          <span>Original Oil &amp; Acrylics</span>
+          <span>•</span>
+          <span>Museum-Grade Framing</span>
+          <span>•</span>
+          <span>Signed Certificate of Authenticity</span>
+          <span>•</span>
+          <span>Worldwide Insured Crating</span>
+          <span>•</span>
+          <span>Bespoke Commissions</span>
+          <span>•</span>
+          <span>Original Oil &amp; Acrylics</span>
+          <span>•</span>
+          <span>Museum-Grade Framing</span>
+          <span>•</span>
+          <span>Signed Certificate of Authenticity</span>
+          <span>•</span>
+          <span>Worldwide Insured Crating</span>
+          <span>•</span>
+          <span>Bespoke Commissions</span>
+        </div>
+      </div>
 
       {data.isShopLinked ? null : <MockShopNotice />}
 
