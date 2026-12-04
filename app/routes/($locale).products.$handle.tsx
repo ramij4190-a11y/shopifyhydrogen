@@ -98,26 +98,108 @@ export default function Product() {
   const {title, descriptionHtml} = product;
 
   return (
-    <div className="product">
-      <ProductImage image={selectedVariant?.image} />
-      <div className="product-main">
-        <h1>{title}</h1>
-        <ProductPrice
-          price={selectedVariant?.price}
-          compareAtPrice={selectedVariant?.compareAtPrice}
-        />
-        <br />
-        <ProductForm
-          productOptions={productOptions}
-          selectedVariant={selectedVariant}
-        />
-        <br />
-        <br />
-        <p>
-          <strong>Description</strong>
-        </p>
-        <br />
-        <div dangerouslySetInnerHTML={{__html: descriptionHtml}} />
+    <div className="gallery-pdp">
+      <div className="gallery-pdp-grid">
+        <div className="gallery-frame-wrap">
+          <ProductImage image={selectedVariant?.image} />
+        </div>
+
+        <div className="product-main">
+          <span className="gallery-badge">Original Fine Art</span>
+          <h1 className="gallery-pdp-title">{title}</h1>
+          <div className="gallery-pdp-price">
+            <ProductPrice
+              price={selectedVariant?.price}
+              compareAtPrice={selectedVariant?.compareAtPrice}
+            />
+          </div>
+
+          <ProductForm
+            productOptions={productOptions}
+            selectedVariant={selectedVariant}
+          />
+
+          <div className="gallery-specs">
+            <div>
+              <span className="gallery-spec-label">Medium</span>
+              <span className="gallery-spec-value">Oil &amp; Acrylic on Canvas</span>
+            </div>
+            <div>
+              <span className="gallery-spec-label">Authenticity</span>
+              <span className="gallery-spec-value">Signed Certificate Included</span>
+            </div>
+            <div>
+              <span className="gallery-spec-label">Presentation</span>
+              <span className="gallery-spec-value">Gallery-Wrapped / Ready to Hang</span>
+            </div>
+            <div>
+              <span className="gallery-spec-label">Shipping</span>
+              <span className="gallery-spec-value">Insured Art-Crate Delivery</span>
+            </div>
+          </div>
+
+          <div style={{marginTop: '1.5rem'}}>
+            <p style={{marginBottom: '0.5rem'}}>
+              <strong>Curator&apos;s Note</strong>
+            </p>
+            <div
+              style={{lineHeight: 1.7, color: 'var(--gallery-muted)'}}
+              dangerouslySetInnerHTML={{__html: descriptionHtml}}
+            />
+          </div>
+
+          <div className="gallery-assurance">
+            <div className="gallery-assurance-item">
+              <span>✓</span>
+              <span>14-Day Home Trial &amp; Hassle-Free Returns</span>
+            </div>
+            <div className="gallery-assurance-item">
+              <span>✓</span>
+              <span>UV-Protected Archival Varnish Finish</span>
+            </div>
+            <div className="gallery-assurance-item">
+              <span>✓</span>
+              <span>Hand-Signed by the Artist on Verso</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section className="gallery-section">
+        <span className="gallery-badge">The Gallery Standard</span>
+        <h2 style={{fontSize: '1.85rem', marginBottom: '1.75rem'}}>
+          Museum-Grade Craftsmanship &amp; Care
+        </h2>
+        <div className="gallery-section-grid">
+          <div className="gallery-card">
+            <h3 style={{fontSize: '1.15rem', marginBottom: '0.5rem'}}>
+              Archival Materials
+            </h3>
+            <p style={{color: 'var(--gallery-muted)', lineHeight: 1.6}}>
+              Painted on heavyweight Belgian linen with lightfast pigments
+              designed to preserve vibrancy for generations.
+            </p>
+          </div>
+          <div className="gallery-card">
+            <h3 style={{fontSize: '1.15rem', marginBottom: '0.5rem'}}>
+              Custom Framing
+            </h3>
+            <p style={{color: 'var(--gallery-muted)', lineHeight: 1.6}}>
+              Every piece arrives wired and ready to hang, with optional solid
+              oak or walnut floating frames.
+            </p>
+          </div>
+          <div className="gallery-card">
+            <h3 style={{fontSize: '1.15rem', marginBottom: '0.5rem'}}>
+              White-Glove Delivery
+            </h3>
+            <p style={{color: 'var(--gallery-muted)', lineHeight: 1.6}}>
+              Packaged in custom protective crating with full transit insurance
+              to your doorstep worldwide.
+            </p>
+          </div>
+        </div>
+      </section>
         <br />
       </div>
       <Analytics.ProductView
